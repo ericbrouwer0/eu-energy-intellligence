@@ -1,0 +1,164 @@
+{
+  "cases": 26,
+  "passed": 26,
+  "failed": 0,
+  "results": [
+    {
+      "case": "evaluations/test_analytical_cases.py::test_weighted[equal-price-weight]",
+      "passed": true,
+      "latency_ms": 0.04,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_weighted[mixed-interval-weight]",
+      "passed": true,
+      "latency_ms": 0.032,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_weighted[missing-not-zero]",
+      "passed": true,
+      "latency_ms": 0.029,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_weighted[all-missing]",
+      "passed": true,
+      "latency_ms": 0.061,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_weighted[negative-price-valid]",
+      "passed": true,
+      "latency_ms": 0.038,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_weighted[zero-valid]",
+      "passed": true,
+      "latency_ms": 0.032,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_weighted[mixed-granularity]",
+      "passed": true,
+      "latency_ms": 0.032,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_correlation[positive-correlation]",
+      "passed": true,
+      "latency_ms": 0.134,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_correlation[inverse-correlation]",
+      "passed": true,
+      "latency_ms": 0.062,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_correlation[constant-undefined]",
+      "passed": true,
+      "latency_ms": 0.039,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_correlation[too-few-samples]",
+      "passed": true,
+      "latency_ms": 0.048,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_correlation[zero-correlation]",
+      "passed": true,
+      "latency_ms": 0.036,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_cheapest_contiguous_cost",
+      "passed": true,
+      "latency_ms": 0.467,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_missing_window_excluded",
+      "passed": true,
+      "latency_ms": 0.143,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_gap_never_bridged",
+      "passed": true,
+      "latency_ms": 0.103,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_mixed_window_intervals",
+      "passed": true,
+      "latency_ms": 0.119,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_partial_final_interval",
+      "passed": true,
+      "latency_ms": 0.157,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_operating_restrictions",
+      "passed": true,
+      "latency_ms": 0.143,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_negative_cost",
+      "passed": true,
+      "latency_ms": 0.153,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_dst_local_day[2026-03-29-23]",
+      "passed": true,
+      "latency_ms": 2.781,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_dst_local_day[2026-10-25-25]",
+      "passed": true,
+      "latency_ms": 2.936,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_query_mean_and_coverage",
+      "passed": true,
+      "latency_ms": 6.803,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_market_comparison",
+      "passed": true,
+      "latency_ms": 6.485,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_generation_energy_and_renewable_share",
+      "passed": true,
+      "latency_ms": 7.701,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_normalized_sources_sum_not_average",
+      "passed": true,
+      "latency_ms": 18.456,
+      "failure": null
+    },
+    {
+      "case": "evaluations/test_analytical_cases.py::test_window_service",
+      "passed": true,
+      "latency_ms": 5.587,
+      "failure": null
+    }
+  ],
+  "scope": "Deterministic numerical correctness. Case wall times include assertions; not LLM evaluation or production benchmarks."
+}

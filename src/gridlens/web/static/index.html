@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101619" />
+    <title>GridLens | European energy intelligence</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c7f284'/%3E%3Cpath d='M18 5 8 18h8l-2 9 11-14h-9z' fill='%23101619'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/vendor/plotly.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/"
+        ><span class="brand-icon">ϟ</span>GridLens<span class="beta"
+          >LAB</span
+        ></a
+      >
+      <div class="workspace">
+        <span class="workspace-icon">EU</span>
+        <div>European markets<small>Energy intelligence</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview">
+          <span>▦</span>Overview</button
+        ><button class="nav-item" data-view="explorer">
+          <span>⌘</span>Tool explorer</button
+        ><button class="nav-item" data-view="connect">
+          <span>⌁</span>Connect an agent
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-mark">◈ <span>Built on open data</span></div>
+        <p>Energy-Charts.info<br />Fraunhofer ISE</p>
+        <a
+          href="https://api.energy-charts.info/"
+          target="_blank"
+          rel="noreferrer"
+          >Source documentation ↗</a
+        >
+        <div class="profile">
+          <span>GL</span>
+          <div>GridLens<small>Independent project · v0.1</small></div>
+        </div>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <span class="breadcrumb">Workspace</span><span class="slash">/</span
+          ><span id="page-title">Overview</span>
+        </div>
+        <div class="header-right">
+          <span class="demo-tag" id="mode-tag">SYNTHETIC DATA</span
+          ><a href="#connect" id="connect-link">Connect MCP <span>⌁</span></a>
+        </div>
+      </header>
+      <main>
+        <div id="notice" class="notice" role="alert" hidden></div>
+        <section id="overview" class="view">
+          <div class="page-heading">
+            <div class="eyebrow">EUROPEAN ELECTRICITY MARKETS</div>
+            <div class="heading-row">
+              <div>
+                <h1>A clearer view of energy.</h1>
+                <p>Explore the market. Find the right moment to run.</p>
+              </div>
+              <div class="freshness">
+                <span class="status-dot"></span
+                ><span id="refresh-label">Loading snapshot</span>
+              </div>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <label class="market-filter"
+              ><span>Market</span
+              ><select id="market">
+                <option value="DE-LU">Germany · DE-LU</option>
+                <option value="NL">Netherlands · NL</option>
+                <option value="FR">France · FR</option>
+                <option value="BE">Belgium · BE</option>
+                <option value="AT">Austria · AT</option>
+              </select></label
+            >
+            <div class="filter-divider"></div>
+            <label class="date-filter"
+              ><span>From</span
+              ><input id="start" type="date" value="2026-11-24" /></label
+            ><label class="date-filter"
+              ><span>To</span><input id="end" type="date" value="2026-11-30"
+            /></label>
+            <div class="range-buttons">
+              <button class="selected" data-days="7">7D</button
+              ><button data-days="30">30D</button
+              ><button data-days="90">90D</button>
+            </div>
+            <span class="utc">UTC</span>
+          </div>
+          <div class="metrics">
+            <article class="metric">
+              <div class="metric-label">
+                Average electricity price <span>↗</span>
+              </div>
+              <div class="metric-value">
+                <span id="price-value">···</span><small>€/MWh</small>
+              </div>
+              <div class="metric-foot">Duration-weighted wholesale price</div>
+              <div id="spark-price" class="spark"></div>
+            </article>
+            <article class="metric">
+              <div class="metric-label">
+                Renewable generation <span>◉</span>
+              </div>
+              <div class="metric-value">
+                <span id="renewable-value">···</span><small>%</small>
+              </div>
+              <div class="metric-foot">
+                <span class="lime-text">Share of public generation</span>
+              </div>
+              <div class="renewable-track"><div id="renewable-bar"></div></div>
+            </article>
+            <article class="metric">
+              <div class="metric-label">
+                Negative-price hours <span>⌁</span>
+              </div>
+              <div class="metric-value">
+                <span id="negative-value">···</span><small>hours</small>
+              </div>
+              <div class="metric-foot" id="negative-detail">
+                Within the selected period
+              </div>
+              <div id="spark-negative" class="spark"></div>
+            </article>
+            <article class="metric">
+              <div class="metric-label">Connected markets <span>◎</span></div>
+              <div class="metric-value">
+                <span id="market-count">···</span><small>markets</small>
+              </div>
+              <div class="metric-foot">Five perspectives. One dataset.</div>
+              <div class="market-chips">
+                <span>DE</span><span>NL</span><span>FR</span><span>BE</span
+                ><span>AT</span>
+              </div>
+            </article>
+          </div>
+          <div class="chart-grid primary-grid">
+            <article class="panel price-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Electricity price</h2>
+                  <p>
+                    Day-ahead market <span class="separator">/</span> EUR per
+                    MWh
+                  </p>
+                </div>
+                <span class="chart-key"
+                  ><i class="lime"></i
+                  ><span id="price-market">Germany</span></span
+                >
+              </div>
+              <div id="price-chart" class="chart tall"></div>
+              <div class="panel-footer">
+                <span
+                  ><i class="zero-line"></i> Below zero means negative wholesale
+                  prices</span
+                ><span id="price-coverage">Coverage ···</span>
+              </div>
+            </article>
+            <article class="panel compare-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Across the border</h2>
+                  <p>Average price by market</p>
+                </div>
+                <span class="unit-tag">€/MWh</span>
+              </div>
+              <div id="comparison-chart" class="chart tall"></div>
+              <div class="panel-footer">
+                <span>Same period. Duration-weighted.</span>
+              </div>
+            </article>
+          </div>
+          <div class="chart-grid secondary-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>What powers the grid</h2>
+                  <p>
+                    Public generation mix <span class="separator">/</span> GW
+                  </p>
+                </div>
+                <span class="unit-tag">DAILY AVERAGE</span>
+              </div>
+              <div id="generation-chart" class="chart"></div>
+              <div class="panel-footer">
+                <span
+                  >Generation, including storage output; excludes imports.</span
+                >
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>When wind rises</h2>
+                  <p>Wind generation and electricity price</p>
+                </div>
+                <span class="correlation-tag" id="correlation-value"
+                  >r ···</span
+                >
+              </div>
+              <div id="scatter-chart" class="chart"></div>
+              <div class="panel-footer">
+                <span>Hourly observations. Correlation is not causation.</span>
+              </div>
+            </article>
+          </div>
+          <article class="panel opportunity">
+            <div class="opportunity-intro">
+              <span class="eyebrow lime-text">FLEXIBLE OPERATIONS</span>
+              <h2>Find your operating window.</h2>
+              <p>What would it cost to shift a factory’s workload?</p>
+              <form id="window-form">
+                <label
+                  >Workload
+                  <div class="input-unit">
+                    <input
+                      id="power"
+                      type="number"
+                      min="1"
+                      max="1000000"
+                      value="500"
+                      required
+                    /><span>kW</span>
+                  </div></label
+                ><label
+                  >Duration<select id="duration">
+                    <option value="2">2 hours</option>
+                    <option value="4" selected>4 hours</option>
+                    <option value="8">8 hours</option>
+                    <option value="12">12 hours</option>
+                  </select></label
+                ><button class="primary-button" type="submit">
+                  Find windows
+                </button>
+              </form>
+              <p class="fine-print">
+                Historical wholesale cost. Excludes fees, taxes and retail
+                terms. Searches up to the last 32 selected days.
+              </p>
+            </div>
+            <div class="window-results" id="window-results">
+              <p>Finding complete operating windows…</p>
+            </div>
+          </article>
+          <div class="bottom-callout">
+            <div class="callout-symbol">⌁</div>
+            <div>
+              <h3>The same intelligence, in your agent.</h3>
+              <p>
+                Seven analytical tools. Structured answers. No LLM API key
+                needed.
+              </p>
+            </div>
+            <button class="secondary-button" data-open="connect">
+              Explore MCP integration
+            </button>
+          </div>
+        </section>
+        <section id="explorer" class="view" hidden>
+          <div class="eyebrow">ANALYTICS WITHOUT AN LLM</div>
+          <h1>Ask the data directly.</h1>
+          <p class="intro">
+            Run the same validated queries available to connected agents.
+          </p>
+          <div class="explorer-layout">
+            <article class="panel explorer-controls">
+              <h2>Choose a question</h2>
+              <button class="example-query selected" data-query="compare">
+                Compare European electricity prices<small
+                  >Five markets, one period</small
+                ></button
+              ><button class="example-query" data-query="generation">
+                What powers Germany?<small>Generation by source</small></button
+              ><button class="example-query" data-query="windows">
+                When should a factory run?<small
+                  >500 kW for four consecutive hours</small
+                ></button
+              ><button class="example-query" data-query="freshness">
+                How current is the data?<small
+                  >Provenance and coverage</small
+                ></button
+              ><button id="run-query" class="primary-button">Run query</button>
+              <p class="fine-print">
+                Uses the date range selected in Overview.
+              </p>
+            </article>
+            <article class="panel code-panel">
+              <div class="panel-heading">
+                <h2>Structured response</h2>
+                <span id="query-time" class="unit-tag">READY</span>
+              </div>
+              <pre id="query-output">Select a question and run a query.</pre>
+            </article>
+          </div>
+        </section>
+        <section id="connect" class="view" hidden>
+          <div class="eyebrow">MODEL CONTEXT PROTOCOL</div>
+          <h1>Bring your own agent.</h1>
+          <p class="intro">
+            Discover, compare and analyse energy data through seven typed tools.
+          </p>
+          <div class="connect-grid">
+            <article class="panel connection">
+              <h2>Start locally</h2>
+              <p>Connect an MCP client using stdio. Seed the dataset first.</p>
+              <pre id="config-code">
+{
+  "mcpServers": {
+    "gridlens": {
+      "command": "uv",
+      "args": ["--directory", "/absolute/path/to/gridlens",
+               "run", "gridlens", "mcp", "--transport", "stdio"]
+    }
+  }
+}</pre
+              >
+              <button id="copy-config" class="secondary-button">
+                Copy configuration
+              </button>
+              <h3>Private dashboard access</h3>
+              <form id="auth-form">
+                <label for="access-token" class="fine-print"
+                  >Deployment bearer token</label
+                >
+                <div style="display: flex; gap: 8px; margin-top: 8px">
+                  <input
+                    id="access-token"
+                    type="password"
+                    autocomplete="off"
+                    placeholder="Token"
+                    required
+                  /><button class="secondary-button" type="submit">
+                    Unlock data
+                  </button>
+                </div>
+              </form>
+              <p class="fine-print">
+                Kept in memory for this page only. Not required for the
+                synthetic demo.
+              </p>
+              <h3>Remote connection</h3>
+              <code id="mcp-endpoint"></code>
+              <p class="fine-print">
+                Streamable HTTP requires GRIDLENS_TOKEN and a client that
+                supports a custom Authorization: Bearer header. Use TLS outside
+                localhost. Static tokens are not OAuth.
+              </p>
+            </article>
+            <article class="panel connection">
+              <h2>A good first conversation</h2>
+              <blockquote>
+                “Compare Dutch and German electricity prices for November 2026.”
+              </blockquote>
+              <blockquote>
+                “Find four consecutive hours to run a 500 kW workload in
+                Germany.”
+              </blockquote>
+              <div class="tool-list">
+                <span>list_datasets</span><span>describe_dataset</span
+                ><span>get_data_freshness</span><span>query_energy_data</span
+                ><span>compare_markets</span
+                ><span>analyse_price_generation_correlation</span
+                ><span>find_cheapest_energy_windows</span>
+              </div>
+            </article>
+          </div>
+        </section>
+        <footer>
+          <span
+            >GridLens <span class="footer-dot">·</span> European energy
+            intelligence</span
+          ><span id="footer-source"
+            >Synthetic demonstration · Not market advice</span
+          >
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

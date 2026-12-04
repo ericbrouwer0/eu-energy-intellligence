@@ -1,0 +1,30 @@
+[project]
+name = "gridlens"
+version = "0.1.0"
+description = "European energy intelligence for people and agents"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=1.4,<2",
+    "httpx>=0.28,<1",
+    "pydantic-settings>=2.10,<3",
+    "mcp>=1.20,<2",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "plotly>=6,<7",
+    "pytz>=2026.6",
+]
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.12,<1", "playwright>=1.50,<2"]
+[project.scripts]
+gridlens = "gridlens.cli:main"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.pytest.ini_options]
+testpaths = ["tests", "evaluations"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]

@@ -1,0 +1,27 @@
+services:
+  gridlens:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      GRIDLENS_DATA_MODE: ${GRIDLENS_DATA_MODE:-synthetic}
+      GRIDLENS_TOKEN: ${GRIDLENS_TOKEN:-}
+      GRIDLENS_ALLOWED_HOSTS: ${GRIDLENS_ALLOWED_HOSTS:-["localhost","127.0.0.1"]}
+      GRIDLENS_ALLOWED_ORIGINS: ${GRIDLENS_ALLOWED_ORIGINS:-["http://localhost:8000","http://127.0.0.1:8000"]}
+    volumes:
+      - gridlens-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  gridlens-data:
